@@ -1,0 +1,875 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Dario's Restaurant Café Bar</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+scroll-behavior:smooth;
+}
+
+body{
+font-family:'Poppins',sans-serif;
+
+background:
+linear-gradient(
+135deg,
+#020617,
+#081120,
+#0f172a,
+#020617
+);
+
+color:white;
+overflow-x:hidden;
+}
+
+/* BACKGROUND GLOW */
+
+body::before{
+content:'';
+
+position:fixed;
+
+width:700px;
+height:700px;
+
+background:#00d9ff;
+
+filter:blur(220px);
+
+top:-300px;
+left:-250px;
+
+opacity:0.12;
+
+z-index:-1;
+}
+
+body::after{
+content:'';
+
+position:fixed;
+
+width:700px;
+height:700px;
+
+background:#7c3aed;
+
+filter:blur(220px);
+
+bottom:-300px;
+right:-250px;
+
+opacity:0.12;
+
+z-index:-1;
+}
+
+/* NAVBAR */
+
+nav{
+position:fixed;
+top:20px;
+left:50%;
+transform:translateX(-50%);
+
+width:92%;
+
+padding:20px 45px;
+
+display:flex;
+justify-content:space-between;
+align-items:center;
+
+background:rgba(255,255,255,0.05);
+
+border:1px solid rgba(255,255,255,0.08);
+
+backdrop-filter:blur(20px);
+
+border-radius:24px;
+
+z-index:1000;
+}
+
+.logo{
+font-size:1.6rem;
+font-weight:900;
+letter-spacing:1px;
+
+background:
+linear-gradient(
+90deg,
+#22d3ee,
+#7c3aed,
+#38bdf8
+);
+
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+}
+
+nav ul{
+display:flex;
+gap:35px;
+list-style:none;
+}
+
+nav ul li a{
+text-decoration:none;
+color:white;
+font-size:0.95rem;
+font-weight:700;
+transition:0.4s;
+}
+
+nav ul li a:hover{
+color:#22d3ee;
+}
+
+/* HERO */
+
+.hero{
+min-height:100vh;
+
+padding:170px 6% 100px;
+
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:60px;
+align-items:center;
+}
+
+.hero-left h5{
+font-size:1rem;
+letter-spacing:8px;
+margin-bottom:20px;
+color:#22d3ee;
+font-weight:700;
+}
+
+.hero-left h1{
+font-size:5rem;
+line-height:1.05;
+font-weight:900;
+
+margin-bottom:30px;
+
+color:#ffffff;
+
+letter-spacing:1px;
+
+text-shadow:
+0 0 20px rgba(34,211,238,0.35),
+0 0 45px rgba(139,92,246,0.25);
+}
+
+.hero-left p{
+font-size:1.05rem;
+line-height:2;
+color:#d8d8d8;
+
+max-width:650px;
+
+margin-bottom:45px;
+}
+
+.hero-buttons{
+display:flex;
+gap:20px;
+flex-wrap:wrap;
+}
+
+.btn{
+padding:18px 42px;
+
+border-radius:100px;
+
+font-weight:800;
+
+text-decoration:none;
+
+transition:0.4s;
+}
+
+.primary-btn{
+background:
+linear-gradient(
+90deg,
+#06b6d4,
+#7c3aed
+);
+
+color:white;
+
+box-shadow:
+0 20px 50px rgba(6,182,212,0.25);
+}
+
+.secondary-btn{
+background:rgba(255,255,255,0.05);
+
+border:1px solid rgba(255,255,255,0.08);
+
+color:white;
+}
+
+.btn:hover{
+transform:translateY(-8px);
+}
+
+/* HERO GRID */
+
+.hero-right{
+display:grid;
+
+grid-template-columns:1fr 1fr;
+
+grid-template-rows:240px 240px 240px;
+
+gap:20px;
+}
+
+.hero-card{
+position:relative;
+
+overflow:hidden;
+
+border-radius:35px;
+
+border:1px solid rgba(255,255,255,0.08);
+
+background:#111827;
+
+transition:0.5s;
+}
+
+.hero-card.large{
+grid-row:span 2;
+}
+
+.hero-card.wide{
+grid-column:span 2;
+}
+
+.hero-card img{
+width:100%;
+height:100%;
+
+object-fit:cover;
+
+transition:0.8s;
+}
+
+.hero-card:hover img{
+transform:scale(1.08);
+}
+
+.hero-card:hover{
+transform:translateY(-10px);
+
+box-shadow:
+0 30px 80px rgba(34,211,238,0.18);
+}
+
+.overlay{
+position:absolute;
+bottom:0;
+left:0;
+right:0;
+
+padding:25px;
+
+background:
+linear-gradient(
+to top,
+rgba(0,0,0,0.95),
+transparent
+);
+}
+
+.overlay h3{
+font-size:1.4rem;
+font-weight:800;
+}
+
+/* SECTION */
+
+section{
+padding:120px 6%;
+}
+
+/* TITLES */
+
+.section-title{
+text-align:center;
+margin-bottom:90px;
+}
+
+.section-title h2{
+font-size:4rem;
+font-weight:900;
+
+background:
+linear-gradient(
+90deg,
+#ffffff,
+#22d3ee,
+#7c3aed
+);
+
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+
+margin-bottom:20px;
+}
+
+.section-title p{
+max-width:760px;
+margin:auto;
+
+line-height:2;
+color:#d8d8d8;
+}
+
+/* MENU GRID */
+
+.menu-grid{
+display:grid;
+
+grid-template-columns:repeat(auto-fit,minmax(360px,1fr));
+
+gap:35px;
+}
+
+.menu-box{
+overflow:hidden;
+
+border-radius:35px;
+
+background:
+linear-gradient(
+145deg,
+rgba(255,255,255,0.07),
+rgba(255,255,255,0.03)
+);
+
+border:1px solid rgba(255,255,255,0.08);
+
+backdrop-filter:blur(20px);
+
+transition:0.5s;
+}
+
+.menu-box:hover{
+transform:translateY(-12px);
+
+box-shadow:
+0 30px 90px rgba(124,58,237,0.18);
+}
+
+.menu-image{
+height:280px;
+
+overflow:hidden;
+}
+
+.menu-image img{
+width:100%;
+height:100%;
+
+object-fit:cover;
+
+transition:1s;
+}
+
+.menu-box:hover .menu-image img{
+transform:scale(1.10);
+}
+
+.menu-content{
+padding:35px;
+}
+
+.menu-content h3{
+font-size:2rem;
+font-weight:900;
+
+margin-bottom:28px;
+
+background:
+linear-gradient(
+90deg,
+#22d3ee,
+#7c3aed
+);
+
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+}
+
+.item{
+display:flex;
+justify-content:space-between;
+align-items:center;
+
+padding:15px 0;
+
+border-bottom:1px dashed rgba(255,255,255,0.08);
+}
+
+.item span{
+font-size:0.98rem;
+line-height:1.8;
+}
+
+.price{
+font-weight:900;
+color:#38bdf8;
+}
+
+/* CONTACT */
+
+.contact-wrapper{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:40px;
+align-items:center;
+}
+
+.contact-box{
+padding:60px;
+
+border-radius:35px;
+
+background:
+linear-gradient(
+145deg,
+rgba(255,255,255,0.07),
+rgba(255,255,255,0.03)
+);
+
+border:1px solid rgba(255,255,255,0.08);
+
+backdrop-filter:blur(20px);
+}
+
+.contact-box h2{
+font-size:3rem;
+font-weight:900;
+
+margin-bottom:25px;
+
+background:
+linear-gradient(
+90deg,
+#ffffff,
+#22d3ee,
+#7c3aed
+);
+
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+}
+
+.contact-box h4{
+margin-bottom:10px;
+color:#22d3ee;
+}
+
+.contact-box p{
+line-height:2;
+margin-bottom:28px;
+color:#d8d8d8;
+}
+
+.call-btn{
+display:inline-block;
+
+padding:18px 42px;
+
+border-radius:100px;
+
+background:
+linear-gradient(
+90deg,
+#06b6d4,
+#7c3aed
+);
+
+color:white;
+
+font-weight:800;
+
+text-decoration:none;
+}
+
+iframe{
+width:100%;
+height:560px;
+
+border:none;
+
+border-radius:35px;
+}
+
+footer{
+padding:40px;
+text-align:center;
+font-size:0.95rem;
+color:#d8d8d8;
+}
+
+/* MOBILE */
+
+@media(max-width:1100px){
+
+.hero{
+grid-template-columns:1fr;
+}
+
+.hero-left{
+text-align:center;
+}
+
+.hero-left h1{
+font-size:3.5rem;
+}
+
+.hero-buttons{
+justify-content:center;
+}
+
+.hero-right{
+grid-template-columns:1fr;
+grid-template-rows:auto;
+}
+
+.hero-card.large,
+.hero-card.wide{
+grid-column:auto;
+grid-row:auto;
+height:280px;
+}
+
+.hero-card{
+height:280px;
+}
+
+.contact-wrapper{
+grid-template-columns:1fr;
+}
+
+nav{
+flex-direction:column;
+gap:15px;
+}
+
+nav ul{
+flex-wrap:wrap;
+justify-content:center;
+}
+
+.section-title h2,
+.contact-box h2{
+font-size:2.5rem;
+}
+
+.contact-box{
+text-align:center;
+}
+
+.logo{
+font-size:1.2rem;
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<nav>
+
+<div class="logo">
+Dario's Restaurant Café Bar
+</div>
+
+<ul>
+<li><a href="#home">HOME</a></li>
+<li><a href="#menu">MENU</a></li>
+<li><a href="#contact">CONTACT</a></li>
+</ul>
+
+</nav>
+
+<header class="hero" id="home">
+
+<div class="hero-left">
+
+<h5>ITALIAN CAFE • BAR • RESTAURANT</h5>
+
+<h1>
+Dario's<br>
+Restaurant Café Bar
+</h1>
+
+<p>
+Authentic Italian cuisine, handcrafted pizzas, gourmet pasta,
+signature desserts and premium café vibes in Koregaon Park.
+</p>
+
+<div class="hero-buttons">
+
+<a href="#menu" class="btn primary-btn">
+EXPLORE MENU
+</a>
+
+<a href="#contact" class="btn secondary-btn">
+VISIT US
+</a>
+
+</div>
+
+</div>
+
+<div class="hero-right">
+
+<div class="hero-card large">
+
+<img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?w=1600&auto=format&fit=crop&q=80">
+
+<div class="overlay">
+<h3>WOODFIRE PIZZA</h3>
+</div>
+
+</div>
+
+<div class="hero-card">
+
+<img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=1600&auto=format&fit=crop&q=80">
+
+<div class="overlay">
+<h3>LUXURY CAFE</h3>
+</div>
+
+</div>
+
+<div class="hero-card">
+
+<img src="https://images.unsplash.com/photo-1551024601-bec78aea704b?w=1600&auto=format&fit=crop&q=80">
+
+<div class="overlay">
+<h3>PREMIUM DESSERTS</h3>
+</div>
+
+</div>
+
+<div class="hero-card wide">
+
+<img src="https://images.unsplash.com/photo-1555949258-eb67b1ef0ceb?w=1600&auto=format&fit=crop&q=80">
+
+<div class="overlay">
+<h3>FRESH ITALIAN PASTA</h3>
+</div>
+
+</div>
+
+</div>
+
+</header>
+
+<section id="menu">
+
+<div class="section-title">
+
+<h2>MENU EXPERIENCE</h2>
+
+<p>
+Authentic Italian dishes • Gourmet café • Signature desserts • Premium beverages
+</p>
+
+</div>
+
+<div class="menu-grid">
+
+<div class="menu-box">
+<div class="menu-image">
+<img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?w=1600&auto=format&fit=crop&q=80">
+</div>
+<div class="menu-content">
+<h3>PIZZA</h3>
+<div class="item"><span>Margherita Pizza</span><span class="price">₹495</span></div>
+<div class="item"><span>Pepperoni Pizza</span><span class="price">₹695</span></div>
+<div class="item"><span>Vegetarian Pizza</span><span class="price">₹595</span></div>
+<div class="item"><span>Chicken Pizza</span><span class="price">₹725</span></div>
+</div>
+</div>
+
+<div class="menu-box">
+<div class="menu-image">
+<img src="https://images.unsplash.com/photo-1555949258-eb67b1ef0ceb?w=1600&auto=format&fit=crop&q=80">
+</div>
+<div class="menu-content">
+<h3>PASTA</h3>
+<div class="item"><span>Arrabiata Pasta</span><span class="price">₹525</span></div>
+<div class="item"><span>Alfredo Pasta</span><span class="price">₹595</span></div>
+<div class="item"><span>Pesto Pasta</span><span class="price">₹625</span></div>
+<div class="item"><span>Lasagna</span><span class="price">₹695</span></div>
+</div>
+</div>
+
+<div class="menu-box">
+<div class="menu-image">
+<img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=1600&auto=format&fit=crop&q=80">
+</div>
+<div class="menu-content">
+<h3>BURGERS</h3>
+<div class="item"><span>Chicken Burger</span><span class="price">₹395</span></div>
+<div class="item"><span>Veg Burger</span><span class="price">₹325</span></div>
+<div class="item"><span>Club Sandwich</span><span class="price">₹425</span></div>
+<div class="item"><span>Italian Panini</span><span class="price">₹495</span></div>
+</div>
+</div>
+
+<div class="menu-box">
+<div class="menu-image">
+<img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=1600&auto=format&fit=crop&q=80">
+</div>
+<div class="menu-content">
+<h3>CAFE BEVERAGES</h3>
+<div class="item"><span>Espresso</span><span class="price">₹180</span></div>
+<div class="item"><span>Cappuccino</span><span class="price">₹220</span></div>
+<div class="item"><span>Cold Coffee</span><span class="price">₹260</span></div>
+<div class="item"><span>Mocha Latte</span><span class="price">₹280</span></div>
+</div>
+</div>
+
+<div class="menu-box">
+<div class="menu-image">
+<img src="https://images.unsplash.com/photo-1544025162-d76694265947?w=1600&auto=format&fit=crop&q=80">
+</div>
+<div class="menu-content">
+<h3>STARTERS</h3>
+<div class="item"><span>Garlic Bread</span><span class="price">₹260</span></div>
+<div class="item"><span>Cheese Garlic Bread</span><span class="price">₹340</span></div>
+<div class="item"><span>Chicken Wings</span><span class="price">₹520</span></div>
+<div class="item"><span>French Fries</span><span class="price">₹280</span></div>
+</div>
+</div>
+
+<div class="menu-box">
+<div class="menu-image">
+<img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=1600&auto=format&fit=crop&q=80">
+</div>
+<div class="menu-content">
+<h3>SALADS</h3>
+<div class="item"><span>Caesar Salad</span><span class="price">₹420</span></div>
+<div class="item"><span>Greek Salad</span><span class="price">₹390</span></div>
+<div class="item"><span>Chicken Salad</span><span class="price">₹520</span></div>
+<div class="item"><span>Pasta Salad</span><span class="price">₹450</span></div>
+</div>
+</div>
+
+<div class="menu-box">
+<div class="menu-image">
+<img src="https://images.unsplash.com/photo-1563729784474-d77dbb933a9e?w=1600&auto=format&fit=crop&q=80">
+</div>
+<div class="menu-content">
+<h3>DESSERTS</h3>
+<div class="item"><span>Tiramisu</span><span class="price">₹320</span></div>
+<div class="item"><span>Cheesecake</span><span class="price">₹350</span></div>
+<div class="item"><span>Chocolate Cake</span><span class="price">₹340</span></div>
+<div class="item"><span>Gelato</span><span class="price">₹290</span></div>
+</div>
+</div>
+
+<div class="menu-box">
+<div class="menu-image">
+<img src="https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?w=1600&auto=format&fit=crop&q=80">
+</div>
+<div class="menu-content">
+<h3>MOCKTAILS</h3>
+<div class="item"><span>Virgin Mojito</span><span class="price">₹280</span></div>
+<div class="item"><span>Blue Lagoon</span><span class="price">₹320</span></div>
+<div class="item"><span>Fruit Punch</span><span class="price">₹340</span></div>
+<div class="item"><span>Mint Cooler</span><span class="price">₹260</span></div>
+</div>
+</div>
+
+</div>
+
+</section>
+
+<section id="contact">
+
+<div class="section-title">
+
+<h2>VISIT DARIO'S</h2>
+
+<p>
+Luxury Italian café • Restaurant • Premium dining experience
+</p>
+
+</div>
+
+<div class="contact-wrapper">
+
+<div class="contact-box">
+
+<h2>Dario's Restaurant Café Bar</h2>
+
+<h4>LOCATION</h4>
+
+<p>
+Calyx 19 Vidut Nagar Society,<br>
+Lane Number 5,<br>
+near Durga Mata Temple,<br>
+Ashok Chakra Society,<br>
+Meera Nagar, Koregaon Park,<br>
+Pune, Maharashtra 411001
+</p>
+
+<h4>PHONE</h4>
+
+<p>
+08956610501
+</p>
+
+<a href="tel:08956610501" class="call-btn">
+CALL NOW
+</a>
+
+</div>
+
+<iframe
+src="https://www.google.com/maps?q=Darios+Restaurant+Cafe+Bar+Koregaon+Park+Pune&output=embed">
+</iframe>
+
+</div>
+
+</section>
+
+<footer>
+
+© 2026 Dario's Restaurant Café Bar • Luxury Italian Dining Experience
+
+</footer>
+
+</body>
+
+</html>
